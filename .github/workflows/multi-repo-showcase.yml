@@ -1,0 +1,51 @@
+name: Multi-Repo Vietnamese TTS Showcase
+
+on:
+  workflow_dispatch:
+
+jobs:
+  showcase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cài Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cài ffmpeg & fonts tiếng Việt
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg fonts-dejavu-core fonts-noto-core
+
+      - name: Cài các thư viện TTS (edge-tts, gTTS, piper-tts, transformers, torch CPU)
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --no-cache-dir edge-tts gTTS piper-tts pillow scipy
+          python3 -m pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch
+          python3 -m pip install --no-cache-dir transformers
+
+      - name: Tải model Piper tiếng Việt (vi_VN-vais1000-medium)
+        run: |
+          mkdir -p models
+          curl -fsSL -o models/vi_VN-vais1000-medium.onnx https://huggingface.co/rhasspy/piper-voices/resolve/main/vi/vi_VN/vais1000/medium/vi_VN-vais1000-medium.onnx
+          curl -fsSL -o models/vi_VN-vais1000-medium.onnx.json https://huggingface.co/rhasspy/piper-voices/resolve/main/vi/vi_VN/vais1000/medium/vi_VN-vais1000-medium.onnx.json
+
+      - name: Xuất video so sánh nhiều repo TTS
+        run: python3 pipeline/multi_repo_showcase.py
+
+      - name: Xem báo cáo
+        run: cat output/report.txt
+
+      - name: Upload video & report
+        uses: actions/upload-artifact@v4
+        with:
+          name: multi-repo-tts-${{ github.run_number }}
+          path: |
+            output/multi_repo_showcase.mp4
+            output/report.txt
+            output/multi_repo/*.mp3
+          if-no-files-found: error
+          retention-days: 30
