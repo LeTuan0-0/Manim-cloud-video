@@ -39,11 +39,25 @@ def fmt_srt_time(seconds: float) -> str:
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
-async def generate_tts(text: str, out_mp3: Path, voice: str, rate: str, pitch: str):
+async def generate_tts(text: str, out_mp3: Path, voice: str, rate: str, pitch: str, max_retries: int = 5):
     import edge_tts
 
-    communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
-    await communicate.save(str(out_mp3))
+    last_err = None
+    for attempt in range(1, max_retries + 1):
+        try:
+            communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
+            await communicate.save(str(out_mp3))
+            if out_mp3.exists() and out_mp3.stat().st_size > 1000:
+                return
+            raise RuntimeError(f"File TTS rỗng hoặc quá nhỏ: {out_mp3}")
+        except Exception as exc:
+            last_err = exc
+            if out_mp3.exists():
+                out_mp3.unlink()
+            wait_s = attempt * 2
+            print(f"  ⚠ TTS thử lần {attempt}/{max_retries} lỗi ({exc}). Đợi {wait_s}s rồi thử lại...", flush=True)
+            await asyncio.sleep(wait_s)
+    raise RuntimeError(f"Không tạo được TTS sau {max_retries} lần thử: {last_err}")
 
 
 def find_rendered_mp4(media_dir: Path, scene_name: str) -> Path:
