@@ -33,7 +33,8 @@ def discover_voices(tts) -> list[tuple[str, str]]:
                 elif isinstance(raw, (list, tuple)):
                     for item in raw:
                         if isinstance(item, tuple) and len(item) >= 2:
-                            candidates.append((str(item[0]), str(item[1])))
+                            # VieNeu-TTS trả về (description_label, voice_id)
+                            candidates.append((str(item[1]), str(item[0])))
                         elif isinstance(item, dict):
                             vid = str(item.get("id") or item.get("name") or item.get("voice") or "")
                             desc = str(item.get("description") or item.get("label") or vid)
@@ -92,7 +93,8 @@ def make_slide_image(out_png: Path, index: int, total: int, voice_name: str, des
     draw.text((80, 125), f"VieNeu-TTS  •  GIỌNG {index}/{total}", font=f_badge, fill=(56, 189, 248))
     draw.text((80, 220), voice_name, font=f_title, fill=(248, 250, 252))
     if desc and desc != voice_name:
-        draw.text((80, 310), desc[:70], font=f_sub, fill=(250, 204, 21))
+        clean_desc = desc.replace("⭐", "").strip()
+        draw.text((80, 310), clean_desc[:75], font=f_sub, fill=(250, 204, 21))
 
     # Dòng trích dẫn câu mẫu (xuống dòng gọn)
     lines = [
