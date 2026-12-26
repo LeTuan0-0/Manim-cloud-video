@@ -1,0 +1,57 @@
+name: VieNeu-TTS Voice Showcase
+
+on:
+  workflow_dispatch:
+    inputs:
+      sample_text:
+        description: "Câu mẫu để đọc thử"
+        required: false
+        default: "Trước khi lao vào đề dài, đa số lỗi sai trong Vật lí không nằm ở định luật mà ở vài phép toán nền tảng."
+        type: string
+      max_voices:
+        description: "Số giọng tối đa cần xuất mẫu"
+        required: false
+        default: "12"
+        type: string
+
+jobs:
+  showcase:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cài Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Cài espeak-ng, ffmpeg & fonts tiếng Việt
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends espeak-ng ffmpeg fonts-dejavu-core fonts-noto-core
+
+      - name: Cài VieNeu-TTS & Pillow
+        run: |
+          python3 -m pip install --upgrade pip
+          python3 -m pip install --no-cache-dir vieneu pillow
+
+      - name: Xuất video tổng hợp nhiều giọng
+        env:
+          SAMPLE_TEXT: ${{ inputs.sample_text }}
+          MAX_VOICES: ${{ inputs.max_voices }}
+        run: python3 pipeline/voice_showcase.py
+
+      - name: Kiểm tra kết quả
+        run: ls -lh output/ output/voices/
+
+      - name: Upload video & từng file giọng mẫu
+        uses: actions/upload-artifact@v4
+        with:
+          name: vieneu-voice-showcase-${{ github.run_number }}
+          path: |
+            output/voice_showcase.mp4
+            output/voice_list.txt
+            output/voices/*.mp3
+          if-no-files-found: error
+          retention-days: 30
