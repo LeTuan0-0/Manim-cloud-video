@@ -1,0 +1,42 @@
+{
+  "title": "Toán nền tảng cho Vật lí",
+  "voice": "vi-VN-HoaiMyNeural",
+  "voice_rate": "+0%",
+  "segments": [
+    {
+      "id": "01_intro",
+      "custom_file": "scenes/toan_vat_li.py",
+      "custom_scene": "Part1Intro",
+      "narration": "Trước khi lao vào đề dài, đa số lỗi sai trong Vật lí không nằm ở định luật mà ở vài phép toán nền tảng.",
+      "preview_duration": 10.0
+    },
+    {
+      "id": "02_isolate_var",
+      "custom_file": "scenes/toan_vat_li.py",
+      "custom_scene": "Part2IsolateVar",
+      "narration": "Thứ nhất, rút ẩn bằng phép biến đổi tương đương, đừng thay số vội rồi mới giải ngược.",
+      "preview_duration": 16.0
+    },
+    {
+      "id": "03_units",
+      "custom_file": "scenes/toan_vat_li.py",
+      "custom_scene": "Part3Units",
+      "narration": "Thứ hai, đổi về đơn vị chuẩn và soi thứ nguyên. Hai vế lệch đơn vị là chắc chắn có bước sai.",
+      "preview_duration": 16.0
+    },
+    {
+      "id": "04_proportion",
+      "custom_file": "scenes/toan_vat_li.py",
+      "custom_scene": "Part4Proportion",
+      "narration": "Thứ ba, nắm tỉ lệ và xấp xỉ nhỏ. Khi một đại lượng đổi gấp đôi, bạn phải đoán được chiều biến thiên ngay.",
+      "preview_duration": 16.0
+    },
+    {
+      "id": "05_graphs",
+      "custom_file": "scenes/toan_vat_li.py",
+      "custom_scene": "Part5Graphs",
+      "narration": "Cuối cùng, đọc đồ thị theo đúng nghĩa: độ dốc là tốc độ biến thiên, diện tích là lượng tích lũy.",
+      "preview_duration": 14.0
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+name: Manim Video Pipeline
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Chế độ chạy (preview → preview_voice → hq)"
+        required: true
+        default: "preview"
+        type: choice
+        options:
+          - preview        # 1. Xem thử nhanh (480p, chưa lồng giọng)
+          - preview_voice  # 2. Xem thử có lồng giọng TTS + phụ đề (480p)
+          - hq             # 3. Render chất lượng cao có giọng + phụ đề
+      script:
+        description: "Đường dẫn file kịch bản JSON"
+        required: true
+        default: "scripts/current.json"
+        type: string
+      voice:
+        description: "Giọng đọc TTS tiếng Việt"
+        required: true
+        default: "vi-VN-HoaiMyNeural"
+        type: choice
+        options:
+          - vi-VN-HoaiMyNeural
+          - vi-VN-NamMinhNeural
+      hq_quality:
+        description: "Chất lượng khi chọn chế độ hq"
+        required: true
+        default: "h"
+        type: choice
+        options:
+          - h   # 1080p 60fps (Full HD)
+          - k   # 2160p 60fps (4K)
+
+jobs:
+  build-video:
+    runs-on: ubuntu-latest
+    container:
+      image: manimcommunity/manim:stable
+      options: --user root
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cài thêm edge-tts (lồng giọng AI miễn phí)
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Chạy pipeline (${{ inputs.mode }})
+        run: |
+          python3 pipeline/run_pipeline.py \
+            --script "${{ inputs.script }}" \
+            --mode "${{ inputs.mode }}" \
+            --voice "${{ inputs.voice }}" \
+            --hq-quality "${{ inputs.hq_quality }}"
+
+      - name: Kiểm tra file kết quả
+        run: ls -lh output/
+
+      - name: Upload video & phụ đề (Artifact)
+        uses: actions/upload-artifact@v4
+        with:
+          name: manim-${{ inputs.mode }}-${{ github.run_number }}
+          path: |
+            output/*.mp4
+            output/*.srt
+          if-no-files-found: error
+          retention-days: 30

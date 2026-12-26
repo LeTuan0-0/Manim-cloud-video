@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+build/
+output/
+media/
+.DS_Store
