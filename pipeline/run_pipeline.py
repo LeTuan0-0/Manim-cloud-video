@@ -67,7 +67,7 @@ def main():
         help="preview (nhanh, không giọng) | preview_voice (nhanh, có giọng) | hq (chất lượng cao, có giọng)",
     )
     parser.add_argument("--voice", default="", help="Ghi đè giọng TTS (vd: vi-VN-NamMinhNeural)")
-    parser.add_argument("--rate", default="", help="Ghi đè tốc độ TTS (vd: +10%)")
+    parser.add_argument("--rate", default="", help="Ghi đè tốc độ TTS (vd: +10%%)")
     parser.add_argument("--pitch", default="", help="Ghi đè cao độ TTS (vd: -4Hz)")
     parser.add_argument("--hq-quality", default="h", choices=["h", "k"], help="h=1080p60, k=4K60")
     args = parser.parse_args()

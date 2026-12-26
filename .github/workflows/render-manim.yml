@@ -68,12 +68,12 @@ jobs:
       - name: Chạy pipeline (${{ inputs.mode }})
         run: |
           python3 pipeline/run_pipeline.py \
-            --script "${{ inputs.script }}" \
-            --mode "${{ inputs.mode }}" \
-            --voice "${{ inputs.voice }}" \
-            --rate "${{ inputs.rate }}" \
-            --pitch "${{ inputs.pitch }}" \
-            --hq-quality "${{ inputs.hq_quality }}"
+            --script="${{ inputs.script }}" \
+            --mode="${{ inputs.mode }}" \
+            --voice="${{ inputs.voice }}" \
+            --rate="${{ inputs.rate }}" \
+            --pitch="${{ inputs.pitch }}" \
+            --hq-quality="${{ inputs.hq_quality }}"
 
       - name: Kiểm tra file kết quả
         run: ls -lh output/
