@@ -63,7 +63,10 @@ jobs:
           ffmpeg -version | head -n 1
 
       - name: Cài thêm edge-tts (lồng giọng AI miễn phí)
-        run: pip install --no-cache-dir -r requirements.txt
+        run: |
+          which python3 pip manim || true
+          python3 -m pip install --no-cache-dir --break-system-packages -r requirements.txt || python3 -m pip install --no-cache-dir -r requirements.txt
+          python3 -c "import edge_tts; print('edge_tts OK')"
 
       - name: Chạy pipeline (${{ inputs.mode }})
         run: |
