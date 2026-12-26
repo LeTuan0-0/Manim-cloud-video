@@ -1,7 +1,8 @@
 {
   "title": "Toán nền tảng cho Vật lí",
-  "voice": "vi-VN-HoaiMyNeural",
-  "voice_rate": "+0%",
+  "voice": "vi-VN-NamMinhNeural",
+  "voice_rate": "+10%",
+  "voice_pitch": "-4Hz",
   "segments": [
     {
       "id": "01_intro",

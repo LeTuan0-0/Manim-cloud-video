@@ -20,11 +20,21 @@ on:
       voice:
         description: "Giọng đọc TTS tiếng Việt"
         required: true
-        default: "vi-VN-HoaiMyNeural"
+        default: "vi-VN-NamMinhNeural"
         type: choice
         options:
-          - vi-VN-HoaiMyNeural
           - vi-VN-NamMinhNeural
+          - vi-VN-HoaiMyNeural
+      rate:
+        description: "Tốc độ đọc (vd: +0%, +10%, -5%)"
+        required: false
+        default: "+10%"
+        type: string
+      pitch:
+        description: "Độ trầm/bổng (vd: -4Hz trầm hơn, +0Hz mặc định)"
+        required: false
+        default: "-4Hz"
+        type: string
       hq_quality:
         description: "Chất lượng khi chọn chế độ hq"
         required: true
@@ -61,6 +71,8 @@ jobs:
             --script "${{ inputs.script }}" \
             --mode "${{ inputs.mode }}" \
             --voice "${{ inputs.voice }}" \
+            --rate "${{ inputs.rate }}" \
+            --pitch "${{ inputs.pitch }}" \
             --hq-quality "${{ inputs.hq_quality }}"
 
       - name: Kiểm tra file kết quả

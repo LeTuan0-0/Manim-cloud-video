@@ -39,10 +39,10 @@ def fmt_srt_time(seconds: float) -> str:
     return f"{h:02d}:{m:02d}:{s:02d},{ms:03d}"
 
 
-async def generate_tts(text: str, out_mp3: Path, voice: str, rate: str):
+async def generate_tts(text: str, out_mp3: Path, voice: str, rate: str, pitch: str):
     import edge_tts
 
-    communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate)
+    communicate = edge_tts.Communicate(text=text, voice=voice, rate=rate, pitch=pitch)
     await communicate.save(str(out_mp3))
 
 
@@ -66,7 +66,9 @@ def main():
         required=True,
         help="preview (nhanh, không giọng) | preview_voice (nhanh, có giọng) | hq (chất lượng cao, có giọng)",
     )
-    parser.add_argument("--voice", default="", help="Ghi đè giọng TTS (vd: vi-VN-HoaiMyNeural)")
+    parser.add_argument("--voice", default="", help="Ghi đè giọng TTS (vd: vi-VN-NamMinhNeural)")
+    parser.add_argument("--rate", default="", help="Ghi đè tốc độ TTS (vd: +10%)")
+    parser.add_argument("--pitch", default="", help="Ghi đè cao độ TTS (vd: -4Hz)")
     parser.add_argument("--hq-quality", default="h", choices=["h", "k"], help="h=1080p60, k=4K60")
     args = parser.parse_args()
 
@@ -78,8 +80,9 @@ def main():
     if not segments:
         raise ValueError("Kịch bản không có segment nào.")
 
-    voice = args.voice.strip() or script.get("voice", "vi-VN-HoaiMyNeural")
-    voice_rate = script.get("voice_rate", "+0%")
+    voice = args.voice.strip() or script.get("voice", "vi-VN-NamMinhNeural")
+    voice_rate = args.rate.strip() or script.get("voice_rate", "+10%")
+    voice_pitch = args.pitch.strip() or script.get("voice_pitch", "-4Hz")
     use_voice = args.mode in ("preview_voice", "hq")
     quality = "l" if args.mode in ("preview", "preview_voice") else args.hq_quality
 
@@ -103,8 +106,11 @@ def main():
         target_dur = float(seg.get("preview_duration", 4.5))
 
         if use_voice and narration:
-            print(f"[{idx}/{len(segments)}] Tạo giọng đọc TTS ({voice}) cho {seg_id}...", flush=True)
-            asyncio.run(generate_tts(narration, audio_path, voice, voice_rate))
+            print(
+                f"[{idx}/{len(segments)}] Tạo giọng đọc TTS ({voice}, rate={voice_rate}, pitch={voice_pitch}) cho {seg_id}...",
+                flush=True,
+            )
+            asyncio.run(generate_tts(narration, audio_path, voice, voice_rate, voice_pitch))
             audio_dur = get_media_duration(audio_path)
             # Thêm 0.4s đệm cho tự nhiên giữa các cảnh
             target_dur = max(2.0, audio_dur + 0.4)
