@@ -1,0 +1,44 @@
+name: Compare Manim Backgrounds
+
+on:
+  workflow_dispatch:
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    container:
+      image: manimcommunity/manim:stable
+      options: --user root
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Cài ffmpeg & Pillow
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            apt-get update && apt-get install -y --no-install-recommends ffmpeg
+          fi
+          python3 -m pip install --no-cache-dir --break-system-packages pillow || python3 -m pip install --no-cache-dir pillow
+
+      - name: Xử lý ảnh nền thiên hà (cắt UI, xoay 16:9, hạ chói, blur, vignette)
+        run: python3 pipeline/prepare_bg.py
+
+      - name: Render Option A (5s, 720p30) & Option B (5s, 720p30)
+        run: |
+          mkdir -p output
+          manim render -qm --media_dir build_bg scenes/bg_compare.py OptionAGalaxy
+          manim render -qm --media_dir build_bg scenes/bg_compare.py OptionBCosmicDynamic
+          A=$(find build_bg -name "OptionAGalaxy.mp4" | head -n 1)
+          B=$(find build_bg -name "OptionBCosmicDynamic.mp4" | head -n 1)
+          printf "file '%s'\nfile '%s'\n" "$(realpath "$A")" "$(realpath "$B")" > build_bg/concat.txt
+          ffmpeg -y -f concat -safe 0 -i build_bg/concat.txt -c copy output/bg_compare.mp4
+          ls -lh output/bg_compare.mp4
+
+      - name: Upload video so sánh nền
+        uses: actions/upload-artifact@v4
+        with:
+          name: bg-compare-${{ github.run_number }}
+          path: output/bg_compare.mp4
+          if-no-files-found: error
+          retention-days: 30
