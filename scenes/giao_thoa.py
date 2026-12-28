@@ -61,8 +61,8 @@ class Interference(Scene):
     def construct(self):
         self.camera.background_color = INK
         key = json.loads(Path(os.environ['SEGMENT_JSON']).read_text())['id']
-        self.duration = float(os.environ['TARGET_DURATION'])
-        self.start_time = self.time
+        self.clip_seconds = float(os.environ['TARGET_DURATION'])
+        self.clip_start = self.time
         getattr(self, 'part_' + key)()
         self.hold(1)
         for obj in self.mobjects:
@@ -71,7 +71,7 @@ class Interference(Scene):
                 assert abs(obj.get_y()) + obj.height/2 < 4.01
 
     def hold(self, fraction):
-        dt = fraction*self.duration - (self.time - self.start_time)
+        dt = fraction*self.clip_seconds - (self.time - self.clip_start)
         if dt > .025:
             self.wait(dt)
 
@@ -108,7 +108,7 @@ class Interference(Scene):
                      label(name,x,-1.96,col,29,bold=True))
             self.add(spot([x,0,0],col,.19).add_updater(
                 lambda m: m.set_y(-.25+.92*np.cos(TAU*clock.get_value()))))
-        self.play(clock.animate.set_value(7),rate_func=linear,run_time=self.duration*.97)
+        self.play(clock.animate.set_value(7),rate_func=linear,run_time=self.clip_seconds*.97)
 
     def part_together(self):
         self.phasors(False)
@@ -144,9 +144,10 @@ class Interference(Scene):
             dot = spot(pts[0],color,.108)
             dot.add_updater(lambda m,y=y,amp=amp: m.move_to([cursor.get_x(),y+.44*amp*np.cos(TAU*clock.get_value()),0]))
             self.add(dot)
+        sweep_seconds = (self.clip_seconds - (1.6 if opposite else .3))/2
         for _ in range(2):
             clock.set_value(0)
-            self.play(clock.animate.set_value(2),run_time=(self.duration-1.6 if opposite else self.duration-.3)/2,rate_func=linear)
+            self.play(clock.animate.set_value(2),run_time=sweep_seconds,rate_func=linear)
 
     def part_ruler(self):
         self.head('04   /   QUY TẮC','Đếm phần đường đi thêm',
