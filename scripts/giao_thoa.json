@@ -1,0 +1,49 @@
+{
+  "title": "Giao thoa sóng nước trong hình vuông ABCD",
+  "segments": [
+    {
+      "id": "waves", "custom_file": "scenes/giao_thoa.py", "custom_scene": "Interference", "preview_duration": 16,
+      "narration": "Nhìn từ trên xuống, mỗi nguồn tạo ra những vòng sóng lan rộng. Các vòng là đỉnh sóng. Bây giờ nhìn ngang. Hai nguồn A và B cùng nhô lên, cùng hạ xuống. Đó là cùng pha. Nước tại mỗi điểm chỉ nhấp nhô tại chỗ, còn đỉnh sóng thì lan đi."
+    },
+    {
+      "id": "together", "custom_file": "scenes/giao_thoa.py", "custom_scene": "Interference", "preview_duration": 17,
+      "narration": "Thả một chiếc phao ở trung điểm M của cạnh C D. Hai đường đi bằng nhau, nên hai sóng đến phao cùng lúc. Nhìn hai chấm màu bên phải. Khi sóng A đẩy lên, sóng B cũng đẩy lên. Cộng hai li độ lại, phao dao động mạnh nhất. Đây là cực đại."
+    },
+    {
+      "id": "opposite", "custom_file": "scenes/giao_thoa.py", "custom_scene": "Interference", "preview_duration": 17,
+      "narration": "Dịch phao về phía D một chút. Đường từ B bây giờ dài hơn đúng nửa bước sóng, nên sóng từ B trễ nửa chu kỳ. Một sóng đẩy lên thì sóng kia kéo xuống. Nếu biên độ bằng nhau, phao đứng yên, dù cả hai sóng vẫn tới. Đây là cực tiểu."
+    },
+    {
+      "id": "ruler", "custom_file": "scenes/giao_thoa.py", "custom_scene": "Interference", "preview_duration": 17,
+      "narration": "Vậy ta cần đo cái gì? Không phải tổng hai quãng đường, mà là phần đường một sóng phải đi thêm. Đi thêm một bước sóng là trễ đúng một chu kỳ, hai sóng lại khớp nhau. Vì thế, cứ số nguyên bước sóng là cực đại. Thêm nửa bước nữa là cực tiểu."
+    },
+    {
+      "id": "count", "custom_file": "scenes/giao_thoa.py", "custom_scene": "Interference", "preview_duration": 22,
+      "narration": "Quay lại đề bài. Sáu cực tiểu nằm trên C D. Vì hình đối xứng, mỗi bên của M có ba điểm. Từ M đi về D, ta càng gần A và càng xa B. Hiệu đường đi tăng từ không, lần lượt qua nửa, một rưỡi, rồi hai rưỡi bước sóng. D là cực đại. Vậy D phải ứng với đúng ba bước sóng. Nếu là bốn, ta đã đi qua thêm một cực tiểu nữa."
+    },
+    {
+      "id": "side", "custom_file": "scenes/giao_thoa.py", "custom_scene": "Interference", "preview_duration": 16,
+      "narration": "Đến đây mới cần dùng hình vuông. Gọi cạnh là a. Để tới D, sóng từ A đi một cạnh, còn sóng từ B đi một đường chéo, dài bằng a căn hai. Lấy đường dài trừ đường ngắn, ta được ba bước sóng. Suy ra mỗi cạnh dài khoảng bảy phẩy hai bốn ba bước sóng."
+    },
+    {
+      "id": "ab", "custom_file": "scenes/giao_thoa.py", "custom_scene": "Interference", "preview_duration": 17,
+      "narration": "Câu a. Từ trung điểm của A B đi về một đầu, hiệu đường đi tăng từ không đến bảy phẩy hai bốn ba lần bước sóng. Ta đi qua bảy cực đại, ứng với các số nguyên từ một đến bảy. Bên kia cũng có bảy. Cộng thêm trung điểm đúng một lần, được mười lăm. Câu a đúng."
+    },
+    {
+      "id": "bc", "custom_file": "scenes/giao_thoa.py", "custom_scene": "Interference", "preview_duration": 15,
+      "narration": "Câu bê. C đối xứng với D nên hiệu đường đi ở C cũng là ba bước sóng. Từ C xuống B, hiệu này tăng đến bảy phẩy hai bốn ba bước sóng. Chỉ đếm các mốc có thêm một nửa. Ba rưỡi, bốn rưỡi, năm rưỡi và sáu rưỡi. Có bốn cực tiểu, câu bê đúng."
+    },
+    {
+      "id": "near", "custom_file": "scenes/giao_thoa.py", "custom_scene": "Interference", "preview_duration": 20,
+      "narration": "Câu xê. Từ A đi vào trong, hiệu đường đi giảm. Mốc cực tiểu đầu tiên dưới bảy phẩy hai bốn ba là sáu phẩy năm. Gọi khoảng cách cần tìm là x. Khi đi thêm x, đường từ A dài thêm x, còn đường từ B ngắn đi x. Vì vậy hiệu giảm tận hai x. Chia phần chênh lệch cho hai, ta được x xấp xỉ không phẩy ba bảy bước sóng. Câu xê đúng."
+    },
+    {
+      "id": "alone", "custom_file": "scenes/giao_thoa.py", "custom_scene": "Interference", "preview_duration": 19,
+      "narration": "Câu đê. Tắt nguồn B. Bây giờ ta so từng điểm trên đường chéo với chính nguồn A. Cứ đi nửa bước sóng thì gặp điểm ngược pha đầu tiên, sau đó cách một bước sóng lại gặp một điểm nữa. Đường chéo dài hơn mười bước sóng, nhưng chưa tới mười rưỡi. Vậy ta đếm được mười điểm. Câu đê cũng đúng."
+    },
+    {
+      "id": "recap", "custom_file": "scenes/giao_thoa.py", "custom_scene": "Interference", "preview_duration": 12,
+      "narration": "Cả bốn ý đều đúng. Mấu chốt nằm ở đoạn từ M đến D. Ba cực tiểu xen giữa bốn cực đại, tính cả hai đầu. Nhờ vậy ta biết ngay đường chéo dài hơn cạnh đúng ba bước sóng."
+    }
+  ]
+}
